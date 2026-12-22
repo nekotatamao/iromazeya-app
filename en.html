@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Mixed to Order Support</title>
+<meta name="description" content="Bump red into blue and serve up purple. Support page for Mixed to Order, a sliding puzzle about mixing paint to fill your customers' orders.">
+<meta property="og:title" content="Mixed to Order">
+<meta property="og:description" content="Red + blue = purple! A sliding puzzle about mixing paint to fill orders.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nekotatamao.github.io/iromazeya-app/en.html">
+<meta property="og:image" content="https://nekotatamao.github.io/iromazeya-app/og_en.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="ja" href="./">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+  :root {
+    --ink: #453630; --soft: #74625a; --accent: #9c4354; --paper: #fffdfc; --line: #efdcdc; --hole: #fceeef;
+    --string: #cf9a76; --wood: #c79f78; --wood-dark: #a67f5a; --top: #fff8f8; --bottom: #fae3e6; --round: 20px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #ecf5ff; --soft: #a7bad6; --accent: #35e0d0; --paper: #141d34; --line: #2c4b6d; --hole: #0b1523;
+      --string: #35e0d0; --wood: #35577f; --wood-dark: #35e0d0; --top: #0b1523; --bottom: #101d33; --round: 5px;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; padding: 18px 16px 64px; color: var(--ink); background: linear-gradient(var(--top), var(--bottom)) fixed var(--top);
+         font-family: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.85; }
+  @media (prefers-color-scheme: dark) { body { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Segoe UI", sans-serif; } }
+  main { max-width: 700px; margin: 0 auto; }
+  a { color: var(--accent); }
+  .nav { display: flex; justify-content: flex-end; margin: 0; font-size: 15px; }
+  header { display: flex; align-items: center; gap: 16px; margin: 4px 0 22px; }
+  header img { width: 84px; height: 84px; border-radius: 19px; box-shadow: 0 5px 14px rgba(0, 0, 0, .16); }
+  h1 { font-size: 30px; line-height: 1.3; margin: 0; }
+  .lead { color: var(--soft); margin: 2px 0 0; }
+  h2 { font-size: 19px; margin: 34px 0 10px; }
+  ul { padding-left: 1.3em; }
+  li { margin: 5px 0; }
+  dt { font-weight: 700; margin-top: 16px; }
+  dd { margin: 3px 0 16px; }
+  footer { margin-top: 40px; color: var(--soft); font-size: 14px; }
+
+  /* いちばん上の絵 */
+  .hero { margin: 0 0 24px; }
+  .hero img { display: block; width: 100%; height: auto; border-radius: var(--round); }
+  .hero figcaption { margin-top: 10px; text-align: center; font-size: 20px; font-weight: 700; line-height: 1.5; }
+
+  /* 絵の具のタイル(色・模様・つやは、アプリの Core/Design/TileArt.swift と同じ割合)。--d は大きさ */
+  .t { --d: 34px; position: relative; display: inline-block; flex: none; width: var(--d); height: var(--d); border-radius: calc(var(--d) * .27);
+       background: var(--p, none) var(--c); box-shadow: inset 0 calc(var(--d) * -.055) 0 var(--lip, rgba(0, 0, 0, .3)); }
+  .t::before { content: ""; position: absolute; inset: 12.5%; background: var(--q, none) 0 0 / 33.34% 33.34%; }
+  .t::after { content: ""; position: absolute; left: 21%; top: 5%; width: 28%; height: 5.5%; border-radius: 9px; background: rgba(255, 255, 255, .62); }
+  .t { --bar: rgba(255, 255, 255, .36); --h: repeating-linear-gradient(transparent 0 8.75%, var(--bar) 8.75% 16.25%, transparent 16.25% 25%);
+       --v: repeating-linear-gradient(90deg, transparent 0 8.75%, var(--bar) 8.75% 16.25%, transparent 16.25% 25%);
+       --dot: radial-gradient(circle closest-side, rgba(33, 24, 19, .5) 0 40%, transparent 46%); }
+  .red { --c: #cb2a2a; --p: var(--h); } .blue { --c: #3a7be8; --p: var(--v); } .yellow { --c: #fbd636; --q: var(--dot); }
+  .purple { --c: #522594; --p: var(--h), var(--v); } .orange { --c: #f98b2b; --p: var(--h); --q: var(--dot); }
+  .green { --c: #43a077; --p: var(--v); --q: var(--dot); }
+  .white { --c: #fffdf6; --lip: #d8cbb8; outline: 1px solid rgba(205, 190, 172, .7); outline-offset: -1px; }
+  .pink { --c: #f09da8; --bar: rgba(179, 37, 37, .42); --p: var(--h); border: calc(var(--d) * .085) solid #fff; background-origin: padding-box;
+          box-shadow: 0 0 0 1px rgba(205, 190, 172, .7), 0 calc(var(--d) * .05) 0 1px #c9818c; }
+  @media (prefers-color-scheme: dark) {
+    .t { border-radius: 0; clip-path: polygon(0 0, 85% 0, 100% 15%, 100% 100%, 15% 100%, 0 85%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .5); }
+    .t::after { display: none; }
+    .hero img { border-radius: 0; clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px)); }
+  }
+
+  /* 棚 */
+  .shelf { display: flex; justify-content: center; gap: 8px; margin: 40px 0 0; padding: 0 10px; border-bottom: 9px solid var(--wood); border-radius: 0 0 4px 4px;
+           box-shadow: 0 3px 0 var(--wood-dark); height: 52px; align-items: flex-end; }
+  .shelf .t { --d: 40px; }
+
+  /* 値札。暗い表示では、ひもと穴の代わりに、右上と左下の角を切った板にする */
+  .tag { position: relative; margin: 30px 0 18px; padding: 30px 22px 8px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--round);
+         box-shadow: 0 6px 18px rgba(80, 40, 20, .07); }
+  .tag::before { content: ""; position: absolute; top: 9px; left: 50%; width: 11px; height: 11px; margin-left: -6px; border-radius: 50%; background: var(--hole); border: 1px solid var(--line); }
+  .tag::after { content: ""; position: absolute; top: -17px; left: 50%; width: 2px; height: 31px; margin-left: -1px; border-radius: 1px; background: var(--string); }
+  @media (prefers-color-scheme: dark) {
+    .tag { --cut: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px)); isolation: isolate; padding-top: 22px; border: 0; border-radius: 0;
+           background: var(--line); clip-path: var(--cut); }
+    .tag::before { inset: 1px; width: auto; height: auto; margin: 0; z-index: -1; border: 0; border-radius: 0; background: var(--paper); clip-path: var(--cut); }
+    .tag::after { display: none; }
+  }
+
+  /* まぜ方 */
+  .mix { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px 18px; margin: 0 0 14px; padding: 0; list-style: none; }
+  .mix li, .eq { display: flex; align-items: center; gap: 8px; margin: 0; }
+  .eq { flex: none; }
+  @media (max-width: 430px) { .mix li { font-size: 15px; } .mix li, .eq { gap: 6px; } .eq { gap: 4px; } .mix .t { --d: 30px; } .shelf .t { --d: 38px; } .tag { padding-left: 18px; padding-right: 18px; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="nav"><a href="./" hreflang="ja" lang="ja">日本語</a></p>
+  <header>
+    <img src="icon.png" alt="">
+    <div>
+      <h1>Mixed to Order</h1>
+      <p class="lead">Red + blue = purple! A sliding puzzle about mixing paint</p>
+    </div>
+  </header>
+  <figure class="hero">
+    <img src="hero.jpg" width="1400" height="560" alt="Red and blue paint tiles bump into each other and become purple while a cat and a rabbit look on">
+    <figcaption>Bump red into blue. Serve up purple.</figcaption>
+  </figure>
+  <!-- 配信が始まったら、ここに App Store へのボタンを置く(RELEASE.md「配信したあと」) -->
+
+  <p>You run a little paint shop. When a customer asks for a color, mix it on the 4×4 board and serve it up. Deadlines count moves, not seconds, so you can play anywhere at your own pace.</p>
+
+  <section class="tag">
+    <ul class="mix">
+      <li><span class="eq" aria-hidden="true"><span class="t red"></span>+<span class="t blue"></span>→<span class="t purple"></span></span>Red + blue = purple</li>
+      <li><span class="eq" aria-hidden="true"><span class="t red"></span>+<span class="t yellow"></span>→<span class="t orange"></span></span>Red + yellow = orange</li>
+      <li><span class="eq" aria-hidden="true"><span class="t blue"></span>+<span class="t yellow"></span>→<span class="t green"></span></span>Blue + yellow = green</li>
+      <li><span class="eq" aria-hidden="true"><span class="t red"></span>+<span class="t white"></span>→<span class="t pink"></span></span>Red + white = pink</li>
+    </ul>
+  </section>
+
+  <h2>How to play</h2>
+  <ul>
+    <li>Swipe in any direction and every tile slides that way. One new paint appears after each move.</li>
+    <li>Different colors mix when they bump. Identical colors don't mix, and a paint won't mix with a color that already contains it (like red and purple).</li>
+    <li>When you make an ordered color, a hand icon appears on the tile. Tap it to deliver. Delivering doesn't use a move.</li>
+    <li>Miss 3 orders or get stuck with no possible move, and the shop closes.</li>
+    <li>Tap an order card to see how to mix that color.</li>
+  </ul>
+
+  <h2>FAQ</h2>
+  <section class="tag">
+    <dl>
+      <dt>Can I play if I have trouble telling colors apart?</dt>
+      <dd>Yes. Red has horizontal stripes, blue has vertical stripes and yellow has dots, and the patterns overlap when paints mix. In Settings &gt; Tile Display you can also choose bold patterns with symbols, or high-contrast black-and-white symbols only. VoiceOver is supported, too.</dd>
+      <dt>Brown tiles keep piling up</dt>
+      <dd>When red, blue and yellow all mix, you get brown, and it won't mix with colors anymore. Bump it with white three times, though, and it turns into beige, which the next customer will order (except in Today's Customers). In Relax Mode, "Wash the Palette" in the menu clears brown tiles.</dd>
+      <dt>When does Today's Customers change?</dt>
+      <dd>Every day at midnight Japan time (JST). You can play it once a day, and everyone gets the same orders and the same paints in the same sequence.</dd>
+      <dt>How do I unlock Expert?</dt>
+      <dd>Expert opens once you've made 100 deliveries in total, in any mode. It adds black paint.</dd>
+      <dt>My score isn't on the leaderboard</dt>
+      <dd>Please sign in to Game Center in the iOS Settings app. Relax Mode has no score. If you use "Continue Once", the leaderboard gets your score from before you continued.</dd>
+      <dt>Moving to a new device</dt>
+      <dd>With iCloud on and the same Apple Account, your records sync automatically (settings and games in progress stay on each device). You can also export a backup file in Settings &gt; Data and restore it on the other device.</dd>
+      <dt>Removing ads</dt>
+      <dd>Settings &gt; Ads &gt; Remove Ads (one-time purchase) turns off all ads. On a new device, tap "Restore Purchase" in the same place.</dd>
+      <dt>There's no sound</dt>
+      <dd>Sounds are muted when your device is in Silent mode. Please also check Settings &gt; Sound &amp; Controls &gt; Sound.</dd>
+    </dl>
+  </section>
+
+  <h2>Contact</h2>
+  <p>Please send bug reports and feedback through the <a href="https://forms.gle/fGAmbeLDpshgbAM8A">contact form</a>. Including the version shown in Settings &gt; About helps us look into it.</p>
+
+  <div class="shelf" aria-hidden="true"><span class="t red"></span><span class="t blue"></span><span class="t yellow"></span><span class="t purple"></span><span class="t orange"></span><span class="t green"></span><span class="t pink"></span></div>
+  <footer>
+    <p><a href="privacy-en.html">Privacy Policy</a></p>
+    <p>© 2026 Susumu Yamanaka</p>
+  </footer>
+</main>
+</body>
+</html>
