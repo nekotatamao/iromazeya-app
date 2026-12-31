@@ -49,6 +49,12 @@
   .hero img { display: block; width: 100%; height: auto; border-radius: var(--round); }
   .hero figcaption { margin-top: 10px; text-align: center; font-size: 20px; font-weight: 700; line-height: 1.5; }
 
+  /* App Store への入口 */
+  .get { margin: 0 0 26px; text-align: center; }
+  .get a { display: inline-block; padding: 12px 30px; border-radius: var(--round); background: var(--accent); color: var(--paper); font-size: 18px; font-weight: 700; line-height: 1.5; text-decoration: none; }
+  .get a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .get small { display: block; margin-top: 6px; color: var(--soft); font-size: 14px; }
+
   /* 絵の具のタイル(色・模様・つやは、アプリの Core/Design/TileArt.swift と同じ割合)。--d は大きさ */
   .t { --d: 34px; position: relative; display: inline-block; flex: none; width: var(--d); height: var(--d); border-radius: calc(var(--d) * .27);
        background: var(--p, none) var(--c); box-shadow: inset 0 calc(var(--d) * -.055) 0 var(--lip, rgba(0, 0, 0, .3)); }
@@ -107,7 +113,7 @@
     <img src="hero.jpg" width="1400" height="560" alt="Red and blue paint tiles bump into each other and become purple while a cat and a rabbit look on">
     <figcaption>Bump red into blue. Serve up purple.</figcaption>
   </figure>
-  <!-- 配信が始まったら、ここに App Store へのボタンを置く(RELEASE.md「配信したあと」) -->
+  <p class="get"><a href="https://apps.apple.com/app/id6850552902">View on the App Store</a><small>iPhone and iPad (iOS 18 or later). Free with ads.</small></p>
 
   <p>You run a little paint shop. When a customer asks for a color, mix it on the 4×4 board and serve it up. Deadlines count moves, not seconds, so you can play anywhere at your own pace.</p>
 
@@ -135,7 +141,7 @@
       <dt>Can I play if I have trouble telling colors apart?</dt>
       <dd>Yes. Red has horizontal stripes, blue has vertical stripes and yellow has dots, and the patterns overlap when paints mix. In Settings &gt; Tile Display you can also choose bold patterns with symbols, or high-contrast black-and-white symbols only. VoiceOver is supported, too.</dd>
       <dt>Brown tiles keep piling up</dt>
-      <dd>When red, blue and yellow all mix, you get brown, and it won't mix with colors anymore. Bump it with white three times, though, and it turns into beige, which the next customer will order (except in Today's Customers). In Relax Mode, "Wash the Palette" in the menu clears brown tiles.</dd>
+      <dd>When red, blue and yellow all mix, you get brown, and it won't mix with colors anymore. Bump it with white a few times, though, and it turns into beige, which the next customer will order (except in Today's Customers). In Relax Mode, "Wash the Palette" in the menu clears brown tiles.</dd>
       <dt>When does Today's Customers change?</dt>
       <dd>Every day at midnight Japan time (JST). You can play it once a day, and everyone gets the same orders and the same paints in the same sequence.</dd>
       <dt>How do I unlock Expert?</dt>

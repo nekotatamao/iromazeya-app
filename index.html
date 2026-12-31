@@ -49,6 +49,12 @@
   .hero img { display: block; width: 100%; height: auto; border-radius: var(--round); }
   .hero figcaption { margin-top: 10px; text-align: center; font-size: 20px; font-weight: 700; line-height: 1.5; }
 
+  /* App Store への入口 */
+  .get { margin: 0 0 26px; text-align: center; }
+  .get a { display: inline-block; padding: 12px 30px; border-radius: var(--round); background: var(--accent); color: var(--paper); font-size: 18px; font-weight: 700; line-height: 1.5; text-decoration: none; }
+  .get a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .get small { display: block; margin-top: 6px; color: var(--soft); font-size: 14px; }
+
   /* 絵の具のタイル(色・模様・つやは、アプリの Core/Design/TileArt.swift と同じ割合)。--d は大きさ */
   .t { --d: 34px; position: relative; display: inline-block; flex: none; width: var(--d); height: var(--d); border-radius: calc(var(--d) * .27);
        background: var(--p, none) var(--c); box-shadow: inset 0 calc(var(--d) * -.055) 0 var(--lip, rgba(0, 0, 0, .3)); }
@@ -107,7 +113,7 @@
     <img src="hero.jpg" width="1400" height="560" alt="赤と青の絵の具のタイルが左右からぶつかって、紫のタイルになる絵。ねことうさぎのお客さんが見ています">
     <figcaption>赤と青をぶつけて、紫を届けよう</figcaption>
   </figure>
-  <!-- 配信が始まったら、ここに App Store へのボタンを置く(RELEASE.md「配信したあと」) -->
+  <p class="get"><a href="https://apps.apple.com/app/id6850552902">App Store で見る</a><small>iPhone・iPad(iOS 18 以上)・無料(広告あり)</small></p>
 
   <p>あなたは絵の具のお店の店主。「この色をください」という注文に、4×4 の盤面の絵の具を混ぜて応えるパズルです。期限は秒数ではなく手数なので、どこでも自分のペースで遊べます。</p>
 
@@ -135,7 +141,7 @@
       <dt>色が見分けにくくても遊べますか？</dt>
       <dd>はい。赤は横じま、青は縦じま、黄は水玉で、混ざると模様も重なります。「設定」→「タイルの表示」で、模様と記号をはっきり出す表示や、白黒の記号だけの表示も選べます。VoiceOver にも対応しています。</dd>
       <dt>茶色のタイルが増えて困ります</dt>
-      <dd>赤・青・黄の3色が混ざると茶色になり、ほかの色とは混ざらなくなります。ただし、白を3回ぶつけると「ベージュ」に変わり、次のお客さんが注文してくれます（「今日のお客さん」では、ベージュの注文は来ません）。休憩モードでは、メニューの「パレットを洗う」で片づけられます。</dd>
+      <dd>赤・青・黄の3色が混ざると茶色になり、ほかの色とは混ざらなくなります。ただし、白を何回かぶつけると「ベージュ」に変わり、次のお客さんが注文してくれます（「今日のお客さん」では、ベージュの注文は来ません）。休憩モードでは、メニューの「パレットを洗う」で片づけられます。</dd>
       <dt>「今日のお客さん」はいつ変わりますか？</dt>
       <dd>毎日0時（日本時間）です。1日に1回だけ遊べて、注文も絵の具の出る順番も、全員同じです。</dd>
       <dt>「上級」が開きません</dt>
